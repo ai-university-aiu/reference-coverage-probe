@@ -1,0 +1,47 @@
+{
+  "inputs": [
+    {
+      "distinct_reference_count": 2,
+      "id": "flawed",
+      "mean_pairwise_diversity": null,
+      "reference_count": 4
+    }
+  ],
+  "minimum_tokens_for_diversity": 3,
+  "notices": [
+    {
+      "code": "duplicate_reference",
+      "id": "flawed",
+      "kind": "reference",
+      "position": 2
+    },
+    {
+      "code": "empty_reference",
+      "id": "flawed",
+      "kind": "reference",
+      "position": 3
+    },
+    {
+      "code": "short_reference_skipped",
+      "id": "flawed",
+      "kind": "reference",
+      "position": 4
+    },
+    {
+      "code": "diversity_not_measured",
+      "id": "flawed",
+      "kind": "reference"
+    }
+  ],
+  "report_kind": "reference_count",
+  "tokenizer": "words",
+  "tool": {
+    "name": "reference_coverage_probe",
+    "version": "0.1.0"
+  },
+  "totals": {
+    "inputs": 1,
+    "inputs_with_fewer_than_two_distinct_references": 0,
+    "references": 4
+  }
+}

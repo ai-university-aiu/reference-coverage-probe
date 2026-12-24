@@ -1,0 +1,1 @@
+{"metric": "bleu", "score_threshold": 0.3, "minimum_references": 1, "maximum_failing_paraphrase_share": 0.5}

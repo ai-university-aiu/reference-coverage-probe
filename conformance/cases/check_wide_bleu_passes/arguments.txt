@@ -1,0 +1,7 @@
+check
+--references
+wide_references.json
+--paraphrases
+good_paraphrases.json
+--policy
+bleu_policy.json

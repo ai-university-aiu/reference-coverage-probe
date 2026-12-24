@@ -1,0 +1,48 @@
+{
+  "failing_paraphrases": [],
+  "findings": [
+    {
+      "code": "diversity_above_range",
+      "id": "greeting",
+      "limit": 0.1,
+      "value": 0.2
+    }
+  ],
+  "inputs": [
+    {
+      "distinct_reference_count": 2,
+      "id": "greeting",
+      "mean_pairwise_diversity": 0.2,
+      "paraphrases_failing": 0,
+      "paraphrases_tested": 0,
+      "reference_count": 2
+    }
+  ],
+  "metric": {
+    "implementation_version": "1",
+    "name": "rouge_1",
+    "tokenizer": "characters"
+  },
+  "notices": [],
+  "policy": {
+    "diversity_maximum": 0.1,
+    "diversity_minimum": 0.0,
+    "maximum_failing_paraphrase_share": null,
+    "minimum_references": 2,
+    "minimum_tokens_for_diversity": 3,
+    "score_threshold": 0.4
+  },
+  "report_kind": "coverage_check",
+  "result": "failed",
+  "tool": {
+    "name": "reference_coverage_probe",
+    "version": "0.1.0"
+  },
+  "totals": {
+    "failing_share": null,
+    "inputs": 1,
+    "paraphrases_failing": 0,
+    "paraphrases_tested": 0,
+    "references": 2
+  }
+}

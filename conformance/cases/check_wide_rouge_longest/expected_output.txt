@@ -1,0 +1,68 @@
+{
+  "failing_paraphrases": [
+    {
+      "id": "bread",
+      "position": 2,
+      "score": 0.333333,
+      "text": "loaves straight from the oven each day"
+    },
+    {
+      "id": "capital",
+      "position": 2,
+      "score": 0.285714,
+      "text": "Paris"
+    }
+  ],
+  "findings": [
+    {
+      "code": "failing_paraphrase_share_above_limit",
+      "limit": 0.25,
+      "value": 0.5
+    }
+  ],
+  "inputs": [
+    {
+      "distinct_reference_count": 3,
+      "id": "bread",
+      "mean_pairwise_diversity": 0.833333,
+      "paraphrases_failing": 1,
+      "paraphrases_tested": 2,
+      "reference_count": 3
+    },
+    {
+      "distinct_reference_count": 3,
+      "id": "capital",
+      "mean_pairwise_diversity": 0.655556,
+      "paraphrases_failing": 1,
+      "paraphrases_tested": 2,
+      "reference_count": 3
+    }
+  ],
+  "metric": {
+    "implementation_version": "1",
+    "name": "rouge_l",
+    "tokenizer": "words"
+  },
+  "notices": [],
+  "policy": {
+    "diversity_maximum": 0.95,
+    "diversity_minimum": 0.2,
+    "maximum_failing_paraphrase_share": 0.25,
+    "minimum_references": 3,
+    "minimum_tokens_for_diversity": 3,
+    "score_threshold": 0.5
+  },
+  "report_kind": "coverage_check",
+  "result": "failed",
+  "tool": {
+    "name": "reference_coverage_probe",
+    "version": "0.1.0"
+  },
+  "totals": {
+    "failing_share": 0.5,
+    "inputs": 2,
+    "paraphrases_failing": 2,
+    "paraphrases_tested": 4,
+    "references": 6
+  }
+}

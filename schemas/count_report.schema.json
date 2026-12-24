@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "count report",
+  "type": "object",
+  "required": ["report_kind", "tool", "tokenizer", "minimum_tokens_for_diversity", "totals", "inputs", "notices"],
+  "additionalProperties": false,
+  "properties": {
+    "report_kind": {"const": "reference_count"},
+    "tool": {"type": "object", "required": ["name", "version"]},
+    "tokenizer": {"const": "words"},
+    "minimum_tokens_for_diversity": {"type": "integer"},
+    "totals": {"type": "object", "required": ["inputs", "references", "inputs_with_fewer_than_two_distinct_references"]},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["id", "reference_count", "distinct_reference_count", "mean_pairwise_diversity"]}},
+    "notices": {"type": "array", "items": {"type": "object", "required": ["code", "id", "kind"]}}
+  }
+}

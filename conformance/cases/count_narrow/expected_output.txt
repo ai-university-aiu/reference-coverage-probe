@@ -1,0 +1,40 @@
+{
+  "inputs": [
+    {
+      "distinct_reference_count": 1,
+      "id": "bread",
+      "mean_pairwise_diversity": null,
+      "reference_count": 1
+    },
+    {
+      "distinct_reference_count": 1,
+      "id": "capital",
+      "mean_pairwise_diversity": null,
+      "reference_count": 1
+    }
+  ],
+  "minimum_tokens_for_diversity": 3,
+  "notices": [
+    {
+      "code": "diversity_not_measured",
+      "id": "bread",
+      "kind": "reference"
+    },
+    {
+      "code": "diversity_not_measured",
+      "id": "capital",
+      "kind": "reference"
+    }
+  ],
+  "report_kind": "reference_count",
+  "tokenizer": "words",
+  "tool": {
+    "name": "reference_coverage_probe",
+    "version": "0.1.0"
+  },
+  "totals": {
+    "inputs": 2,
+    "inputs_with_fewer_than_two_distinct_references": 2,
+    "references": 2
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "failing_paraphrases": [],
+  "findings": [],
+  "inputs": [
+    {
+      "distinct_reference_count": 1,
+      "id": "bread",
+      "mean_pairwise_diversity": null,
+      "paraphrases_failing": 0,
+      "paraphrases_tested": 0,
+      "reference_count": 1
+    },
+    {
+      "distinct_reference_count": 1,
+      "id": "capital",
+      "mean_pairwise_diversity": null,
+      "paraphrases_failing": 0,
+      "paraphrases_tested": 0,
+      "reference_count": 1
+    }
+  ],
+  "metric": {
+    "implementation_version": "1",
+    "name": "rouge_1",
+    "tokenizer": "words"
+  },
+  "notices": [
+    {
+      "code": "diversity_not_measured",
+      "id": "bread",
+      "kind": "reference"
+    },
+    {
+      "code": "diversity_not_measured",
+      "id": "capital",
+      "kind": "reference"
+    }
+  ],
+  "policy": {
+    "diversity_maximum": 1.0,
+    "diversity_minimum": 0.0,
+    "maximum_failing_paraphrase_share": null,
+    "minimum_references": 1,
+    "minimum_tokens_for_diversity": 3,
+    "score_threshold": 0.4
+  },
+  "report_kind": "coverage_check",
+  "result": "passed",
+  "tool": {
+    "name": "reference_coverage_probe",
+    "version": "0.1.0"
+  },
+  "totals": {
+    "failing_share": null,
+    "inputs": 2,
+    "paraphrases_failing": 0,
+    "paraphrases_tested": 0,
+    "references": 2
+  }
+}

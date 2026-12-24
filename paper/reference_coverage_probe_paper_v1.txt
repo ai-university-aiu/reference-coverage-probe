@@ -1,0 +1,101 @@
+Reference Coverage Probe: Checking Whether The References Of An Evaluation Set Are Wide Enough, Version 0.1.0
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+Founder: D. R. Dison (https://www.linkedin.com/in/d-r-dison)
+
+ABSTRACT
+
+Automatic overlap scores compare generated text with reference answers written by people, and when those references are narrow, acceptable answers can score low without any warning.
+
+This paper announces reference_coverage_probe version 0.1.0, a small deterministic command-line program and Rust library that counts the references of each input, measures how different they are from one another, and reports what share of known-good paraphrases score below a stated threshold.
+
+Its evidence is a set of tests and small hand-made examples run on one Linux computer.
+
+It has not been evaluated on a real evaluation set, and no claim is made about how often narrow references occur in practice.
+
+INTRODUCTION AND PROBLEM
+
+BLEU (Bilingual Evaluation Understudy) and ROUGE (Recall-Oriented Understudy for Gisting Evaluation) rate a generated text by the words it shares with reference answers.
+
+A known-good paraphrase is a different wording of a correct answer that a person agrees is correct.
+
+If a team holds only one reference per input, a correct answer in other words may score near zero, and a report of low quality is then partly a report about the references.
+
+The team needs a way to see this before it trusts the scores.
+
+PRIOR WORK
+
+A search on 2026-12-24 found a Python toolkit named diversity, described in the paper Standardizing the Measurement of Text Diversity: A Tool and a Comparative Analysis of Scores (arXiv 2403.00553), which measures how varied a collection of texts is.
+
+Evaluation libraries such as promptfoo offer overlap assertions with thresholds, and some accept several references.
+
+No free tool was found that audits a reference set input by input and fails a gate on the share of known-good paraphrases below a threshold.
+
+This is a negative result from a limited search, and an unindexed tool could exist.
+
+HOW THE TOOL WORKS
+
+A token is one unit of text that the metric compares, either a lowercase word or, for languages written without spaces, a single character.
+
+For each input the tool counts the references and the distinct references, where empty and repeated ones add nothing.
+
+The diversity of an input is the mean, over all pairs of distinct references that are long enough, of one minus the Jaccard similarity of their token sets, where Jaccard similarity is the number of shared tokens divided by the number of tokens in either set.
+
+When fewer than two references qualify, the diversity is reported as not measured, which is different from zero.
+
+Each known-good paraphrase is scored against all references of its input with one of three built-in metrics: unigram overlap, longest common subsequence overlap, or sentence-level BLEU with add-one smoothing above single tokens.
+
+A paraphrase that equals a reference or repeats another paraphrase is named and not tested, so that copies cannot make the gate pass.
+
+The gate fails when an input has too few distinct references, when a measured diversity is outside the policy range, when the failing share is above its limit, or when a limit is set and nothing could be tested.
+
+Every failing paraphrase is listed with its score, so that a person can decide whether it was truly good.
+
+The report records the metric name and implementation version, and the same files give the same report.
+
+WHAT WAS BUILT AND MEASURED
+
+All measurements were taken on one Linux computer on 2026-12-24.
+
+The default test run holds 26 tests, and the run with all features and the storage emulators holds 32 tests, and all of them passed.
+
+The tests include hand-computed metric values, generated-input property tests, 13 byte-exact conformance cases, and checks against stand-ins for storage and for the metric.
+
+In the shipped example with one reference for each of two inputs, 3 of 4 known-good paraphrases scored below 0.5 under longest common subsequence overlap.
+
+With three references for each input, 2 of the same 4 scored below 0.5.
+
+These are hand-made examples that show the behaviour and are not a study.
+
+A worst case of 23 references and 23 paraphrases of 1,900 tokens each took 13.10 seconds and about 8 megabytes of memory in a release build.
+
+The optional cloud storage adapters were tested only against free emulators, meaning programs that imitate cloud storage, and writing to Google Cloud Storage was not tested at all.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not replace human evaluation, choose a metric, or generate paraphrases.
+
+It compares words and not meaning, so a passing gate does not show that an evaluation is correct.
+
+Its metric scores may differ from those of other libraries.
+
+It does not accept scores from an outside metric.
+
+Other operating systems than Linux and all real clouds are untested.
+
+AVAILABILITY
+
+The source code is at https://github.com/ai-university-aiu/reference-coverage-probe under the Apache-2.0 license.
+
+REFERENCES
+
+• Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu. BLEU: a Method for Automatic Evaluation of Machine Translation. 2002.
+
+• Chin-Yew Lin. ROUGE: A Package for Automatic Evaluation of Summaries. 2004.
+
+• Paul Jaccard. The distribution of the flora in the alpine zone. 1912.
+
+• Chantal Shaib, Venkata S. Govindarajan, Joe Barrow, Jiuding Sun, Alexa F. Siu, Byron C. Wallace, and Ani Nenkova. Standardizing the Measurement of Text Diversity: A Tool and a Comparative Analysis of Scores. arXiv 2403.00553.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

@@ -1,0 +1,4 @@
+{"inputs": [
+  {"id": "bread", "references": ["fresh bread baked daily", "warm loaves from our ovens every morning", "bread baked fresh each day"]},
+  {"id": "capital", "references": ["Paris is the capital of France", "The French capital city is Paris", "France has Paris as its capital"]}
+]}

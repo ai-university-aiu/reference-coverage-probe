@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy file",
+  "type": "object",
+  "required": ["metric", "score_threshold", "minimum_references"],
+  "additionalProperties": false,
+  "properties": {
+    "metric": {"enum": ["rouge_1", "rouge_l", "bleu"]},
+    "tokenizer": {"enum": ["words", "characters"]},
+    "score_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+    "minimum_references": {"type": "integer", "minimum": 1},
+    "diversity_minimum": {"type": "number", "minimum": 0, "maximum": 1},
+    "diversity_maximum": {"type": "number", "minimum": 0, "maximum": 1},
+    "minimum_tokens_for_diversity": {"type": "integer", "minimum": 1},
+    "maximum_failing_paraphrase_share": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

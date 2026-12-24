@@ -1,0 +1,5 @@
+check
+--references
+unspaced_references.json
+--policy
+character_policy.json
