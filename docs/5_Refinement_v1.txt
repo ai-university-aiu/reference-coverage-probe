@@ -1,0 +1,43 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+REFINEMENT
+
+Refinement is the phase in which the code is built test first and hardened.
+
+TEST PLAN
+
+• Chicago School tests: tokenizing, each metric with hand-computed values, reference measures, the gate, and whole commands on real files.
+
+• London School tests: a recording fake storage proves which files each command reads and writes, and a fake metric proves what the probe sends to the metric and how it uses the answer.
+
+• Property tests, meaning tests over many generated inputs: scores and diversities stay between 0 and 1, a reference scores 1 against itself, output does not depend on the order of inputs, and no input text makes the program panic.
+
+• Conformance cases: fixed inputs with exact expected output and exit code.
+
+• Schema tests: every example input and output validates against its published schema.
+
+• Cloud tests: the adapters against a fake store, and, when EMULATOR_TESTS is set to 1, against local storage emulators, meaning free programs that imitate cloud storage.
+
+RISKS
+
+• The check looks too simple to bother with, answered by clear names of failing inputs and texts.
+
+• A paraphrase that is not truly good raises the failing share, answered by listing every failing text for review.
+
+• Scores differ from other metric libraries, answered by recording the implementation version.
+
+• Very short answers give meaningless diversity, answered by the minimum token rule.
+
+• Word splitting is poor for languages written without spaces, answered by the characters tokenizer.
+
+GATE CHECKLIST
+
+• All tests pass in the default build and with all features.
+
+• The code checker named clippy reports no warnings.
+
+• Every code line carries an English Readable Code comment with a Purpose clause.
+
+• No file exceeds 500 lines.
+
+• The documents and the README agree with the program.

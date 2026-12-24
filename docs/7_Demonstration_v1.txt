@@ -1,0 +1,23 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This is the plan for showing the tool, and it shows nothing that has been run yet.
+
+THE STORY
+
+A team scores generated advertising copy against past advertisements, and good new copy scores poorly.
+
+STEPS
+
+• Run count on a references file with one reference per product, and show that diversity cannot be measured.
+
+• Run check with a policy asking for three references and known-good paraphrases, and show the failed gate, the named inputs, and the failing texts.
+
+• Add more varied references and run check again, and show the change in the failing share.
+
+• Run report on the saved result to print it as plain text.
+
+WHAT TO SAY HONESTLY
+
+The paraphrases are chosen by people, the metrics only compare words, and a passing gate does not prove that the evaluation is correct.

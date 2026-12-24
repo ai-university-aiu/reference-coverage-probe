@@ -1,0 +1,131 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of reference_coverage_probe, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+A phase is one stage of that method, and each phase produces one written document.
+
+THE ESSENCE IN ONE SENTENCE
+
+reference_coverage_probe checks whether the reference answers of an evaluation set are wide enough to be trusted, by counting them, measuring how different they are from one another, and reporting how often a known-good answer would still score below the pass threshold.
+
+An evaluation set is a collection of test inputs used to score a system.
+
+A reference answer is an answer written or approved by a person, against which a generated answer is compared.
+
+A known-good paraphrase is a different wording of a correct answer that a person agrees is correct.
+
+THE PROBLEM
+
+BLEU (Bilingual Evaluation Understudy) and ROUGE (Recall-Oriented Understudy for Gisting Evaluation) are automatic scores that rate generated text by how much its words overlap with reference answers.
+
+When the references are few or all worded alike, a correct answer worded differently scores low, and nothing warns the team that the reference set is too narrow.
+
+Evaluation engineers and product owners feel this pain.
+
+WHAT IT IS
+
+• A small deterministic command-line program and Rust library.
+
+• A counter of references per input, including empty and repeated references.
+
+• A meter of lexical diversity, meaning how different the words of the references are from one another.
+
+• A probe that scores known-good paraphrases with a stated metric and reports the share that fall below a stated threshold.
+
+• A gate, meaning a pass or fail check, that a build job can run.
+
+WHAT IT IS NOT
+
+• It does not replace human evaluation.
+
+• It does not choose a metric for the team.
+
+• It does not generate paraphrases or references.
+
+• It does not call any model or cloud service.
+
+• It does not judge whether a paraphrase is truly good, so it names every failing paraphrase for a person to review.
+
+GUIDING PRINCIPLES
+
+• principle_same_input_same_answer - the same input produces the same report on every machine.
+
+• principle_never_skip_silently - anything left out of a measure is named in a notice.
+
+• principle_state_the_metric - every report names the metric and its implementation version.
+
+• principle_no_silent_pass - a gate that had nothing to check does not report success for that check.
+
+• principle_stand_alone - the tool depends on no other tool of its family and shares no code with any of them.
+
+• principle_every_platform_equal - open source software on the user's own machines, Google Cloud Platform, Amazon Web Services, and Microsoft Azure are treated equally, and none is required.
+
+PRIOR-ART RECORD
+
+Prior art means existing work that already does the same or a similar job.
+
+This record was made on 2026-12-24 under The No-Reinvention Commandment, and it repeats and widens an earlier first pass of four searches and six pages.
+
+Web searches run on 2026-12-24:
+
+• tool to check whether reference set is too narrow for BLEU ROUGE evaluation, number of references and diversity diagnostic.
+
+• github lint evaluation dataset single reference answer warning paraphrase false negative scorer test known-good answers.
+
+• HUME metric reference diversity, diverse references analysis toolkit, open source multi-reference quality measure.
+
+• LLM eval harness validate metric against human-approved paraphrases, false negative rate of a ROUGE threshold check. LLM means Large Language Model.
+
+• EASSE, nlg-eval, VizSeq, or compare-mt reference statistics, references per instance, lexical diversity report.
+
+• eval lint or evaluation dataset linter for test cases and reference answers.
+
+• metric unit tests, known-correct answers that must pass a scorer, golden paraphrases, threshold calibration.
+
+• Hugging Face data measurements tool, references per example and overlap among references.
+
+• NL-Augmenter and CheckList invariance testing applied to an evaluation metric.
+
+Pages opened and read on 2026-12-24:
+
+• https://pypi.org/project/diversity/ through its public JSON record - version 0.3.1, released 2026-05-06, a Python toolkit for measuring diversity in a collection of texts, Apache-2.0 by the badge on its page.
+
+• https://github.com/cshaib/diversity - a Python library with no command-line program, no per-input reference audit, and no pass or fail gate described.
+
+• https://arxiv.org/html/2403.00553v1 - the paper of that toolkit, whose scores are over generated texts and not over the references of one input.
+
+• https://github.com/SefaZeng/LLM-Ref - code to generate extra references with a language model, no licence stated, no reference-set check described.
+
+• https://github.com/facebookresearch/vizseq - a visual analysis toolkit under the MIT licence, with no reference diversity measure or gate described on the page.
+
+• https://github.com/danieldeutsch/sacrerouge - a summarization metric library under Apache-2.0, with no reference-count or coverage check described.
+
+• https://github.com/EleutherAI/lm-evaluation-harness - no reference-coverage or reference-diversity check described on the page.
+
+• https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/ - overlap assertions with thresholds, some accepting several references, with no audit of reference sets and no paraphrase failure rate.
+
+Verdict: PARTIAL, with medium confidence.
+
+The toolkit named diversity already measures how varied a collection of texts is.
+
+The gap, in one exact sentence: no free tool that was found audits a reference set input by input, counting the references, measuring how different they are from one another, and failing a gate when too large a share of known-good paraphrases scores below a stated metric threshold.
+
+This tool is limited to that gap, and it does not offer a general diversity toolkit.
+
+Limits of the record: absence is a negative result, source code of the pages above was not read line by line, and an internal or unindexed tool could exist.
+
+The Owner approved building the tool.
+
+SUCCESS MEASURES
+
+• A team with one reference per input sees every such input named by the count check.
+
+• A team whose known-good paraphrases fail the metric sees the failing share and the exact failing texts.
+
+• The same files give a byte-identical report on two runs.
+
+SOURCE OF THE IDEA
+
+One independent source raised the problem, a reader of a study text on Artificial Intelligence Engineering, whose example was advertising copy scored against a small set of past advertisements.

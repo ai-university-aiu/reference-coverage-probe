@@ -1,0 +1,153 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of reference_coverage_probe version 0.1.0.
+
+JSON means JavaScript Object Notation, a plain-text format for structured data.
+
+JSONL means JSON Lines, a file that holds one JSON document on each line.
+
+A schema is a machine-checkable description of what a file must contain.
+
+Requirements are marked Must, Should, Could, or Will not.
+
+COMMANDS
+
+• reference_coverage_probe check --references R --paraphrases G --policy P, with optional --out O and --format json or text. Must.
+
+• reference_coverage_probe count --references R, with optional --out O and --format json or text. Must.
+
+• reference_coverage_probe report --input C --format text or json, with optional --out O. Must.
+
+INPUT FILES
+
+• A references file is either one JSON object with the member inputs, a list of objects each holding id and references, or a JSONL file (a name ending in .jsonl) with one such object on each line. Must.
+
+• A paraphrases file has the same two forms with the member paraphrases in place of references. Must.
+
+• id is a non-empty text, and no id may appear twice in one file.
+
+• Unknown members, wrong types, a member that repeats inside one object, an id in the paraphrases file that the references file does not hold, and a references file with no inputs are refused with exit code 2.
+
+THE POLICY FILE
+
+• metric, required: rouge_1, rouge_l, or bleu.
+
+• score_threshold, required: a number from 0 to 1, and a paraphrase fails when its score is below it.
+
+• minimum_references, required: a whole number of 1 or more.
+
+• diversity_minimum and diversity_maximum, optional, from 0 to 1, default 0 and 1.
+
+• minimum_tokens_for_diversity, optional, default 3.
+
+• tokenizer, optional: words (default) or characters.
+
+• maximum_failing_paraphrase_share, optional, from 0 to 1, and when it is present the paraphrases file is required.
+
+• Unknown members are refused with exit code 2.
+
+MEASURES
+
+A token is one unit of text that the metric compares.
+
+With the tokenizer words, text is made lowercase and split at spaces and punctuation.
+
+With the tokenizer characters, each character that is not a space or punctuation is one token, for languages written without spaces.
+
+• reference_count is the number of references given for an input.
+
+• distinct_reference_count is the number of references that hold at least one token and differ from one another as token lists, and the count gate uses this number.
+
+• mean_pairwise_diversity is the average, over all pairs of distinct references with at least minimum_tokens_for_diversity tokens, of one minus the Jaccard similarity of their token sets.
+
+Jaccard similarity is the number of shared tokens divided by the number of tokens in either set.
+
+When fewer than two references qualify, the diversity is reported as not measured.
+
+• The score of a paraphrase is its metric value against the references of its input.
+
+rouge_1 is the harmonic mean of precision and recall of shared single tokens, taking the best value over the references.
+
+rouge_l is the same measure built on the longest common subsequence, meaning the longest run of tokens found in the same order in both texts, not necessarily side by side.
+
+bleu is sentence-level BLEU over runs of one to four tokens, with counts clipped by the largest count in any reference, add-one smoothing for runs of two or more, and a brevity penalty against the closest reference length.
+
+Scores and diversities are rounded to six decimal places before they are compared and printed.
+
+The built-in metrics are this tool's own versioned implementations, and their scores may differ from those of other libraries.
+
+• The failing share is the number of failing paraphrases divided by the number of tested paraphrases.
+
+A paraphrase that repeats an earlier paraphrase of the same input, or that equals one of its references as a token list, is not tested, because it would test nothing, and it is named in a notice.
+
+An empty paraphrase is tested, scores 0, and is named in a notice.
+
+GATE AND FINDINGS
+
+• too_few_references: an input has fewer distinct references than minimum_references.
+
+• diversity_below_range and diversity_above_range: a measured diversity lies outside the policy range.
+
+• failing_paraphrase_share_above_limit: the failing share is above the limit.
+
+• no_paraphrases_tested: a limit is set and no paraphrase could be tested.
+
+The result is passed when there are no findings.
+
+NOTICES
+
+empty_reference, duplicate_reference, short_reference_skipped, diversity_not_measured, empty_paraphrase, duplicate_paraphrase, paraphrase_equals_reference.
+
+A notice informs and does not fail the gate by itself.
+
+OUTPUT
+
+The check report records the tool name and version, the metric name and implementation version, the tokenizer, the policy, one entry per input, every failing paraphrase with its input, position, score, and text, the totals, the findings, the notices, and the result.
+
+EXIT CODES
+
+• 0 success.
+
+• 1 a finding or failed gate.
+
+• 2 configuration or schema error, including a wrong command line.
+
+• 3 unreadable input or location.
+
+• 4 internal error.
+
+The report command returns 0 when it renders a saved report, whatever that report's result.
+
+NON-FUNCTIONAL REQUIREMENTS
+
+• Deterministic output, with inputs sorted by id. Must.
+
+• Limits: 20,000,000 bytes per file, 100,000 inputs, 200 references and 200 paraphrases per input, 2,000 tokens per text, and a scoring work limit of 2,000,000,000 token comparisons, and anything above is refused with exit code 2. Must.
+
+• No network use in the default build. Must.
+
+• Plain local paths everywhere, and gs://, s3://, and abfss:// addresses in builds with the optional cloud_storage features. Must.
+
+• gs means Google Cloud Storage, s3 means Amazon Simple Storage Service, and abfss is the Azure storage address form.
+
+• Published JSON schemas and a conformance suite, meaning fixed example inputs with exact expected outputs. Must.
+
+• License Apache-2.0, core in Rust. Must.
+
+• Will not in 0.1.0: scores supplied by an outside metric, embedding-based metrics, a web service, libraries in other languages.
+
+OPEN QUESTIONS FOR THE OWNER, WITH THE DEFAULT TAKEN
+
+• Should the count gate use distinct references rather than all references? Default: distinct.
+
+• Should diversity be judged per input or as one average? Default: per input.
+
+• Should outside metric scores be accepted in a later version? Default: not in 0.1.0.
+
+ASSUMPTIONS AND DEPENDENCIES
+
+The paraphrases given are correct answers approved by a person.
+
+The tool depends on no other tool.

@@ -1,0 +1,161 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithm of every command and gate of reference_coverage_probe in English Readable Code (ERC), a formal notation that expresses logic as structured English sentences.
+
+It carries no Purpose clauses and no real programming-language code, and every function name begins with the name of the module that owns it.
+
+THE COMMAND DISPATCHER
+
+Define a function called command_line_execute with parameters arguments and storage that performs the following operations:
+
+Parse arguments into a command and store the result in command; if parsing fails, then return exit code two to the calling function.
+
+If command is equal to count, then call the function command_line_run_count with parameters command and storage and store the result in outcome.
+
+Else if command is equal to check, then call the function command_line_run_check with parameters command and storage and store the result in outcome.
+
+Otherwise, call the function command_line_run_report with parameters command and storage and store the result in outcome.
+
+If outcome is an error, then return the exit code of its kind to the calling function.
+
+Return the exit code of outcome to the calling function.
+
+End the function definition.
+
+READING A DOCUMENT
+
+Define a function called input_documents_read with parameters location, member_name and storage that performs the following operations:
+
+Call the function storage_adapter_read_bytes with parameters location and maximum file size and store the result in file_bytes.
+
+If location ends with the jsonl suffix, then split file_bytes into non-empty lines and treat each line as one entry document.
+
+Otherwise, treat file_bytes as one document whose inputs member lists the entries.
+
+For each document, call the function strict_json_checking_check_bytes, and if it reports a repeated key, then return a schema error to the calling function.
+
+If a document is not well-formed, then return an input error to the calling function.
+
+For each entry, check that it holds exactly a non-empty text id and a list of texts named member_name, that the id is new and that the limits hold, and return a schema error otherwise.
+
+Return the entries sorted by id to the calling function.
+
+End the function definition.
+
+TOKENIZING
+
+Define a function called tokenization_split with parameters text and tokenizer that performs the following operations:
+
+If tokenizer is equal to characters, then return the list of the lowercase characters of text that are not separators to the calling function.
+
+Otherwise, return the list of the lowercase runs of characters between separators to the calling function.
+
+A separator is a space, a control character or a punctuation mark.
+
+End the function definition.
+
+REFERENCE MEASURES
+
+Define a function called reference_measures_measure with parameters token_lists and minimum_tokens that performs the following operations:
+
+Create a list variable called distinct with initial value empty list.
+
+Create a list variable called eligible with initial value empty list.
+
+For each token_list in token_lists, perform the following operations:
+
+If token_list is empty, then add an empty_reference notice.
+
+Else if token_list is already in distinct, then add a duplicate_reference notice.
+
+Otherwise, add token_list to distinct, and if its length is at least minimum_tokens, then add it to eligible, else add a short_reference_skipped notice.
+
+End the loop.
+
+If eligible holds fewer than two lists, then set diversity to not measured and add a diversity_not_measured notice.
+
+Otherwise, set diversity to the rounded mean, over every pair in eligible, of one minus the Jaccard similarity of the two token sets.
+
+Return the counts, the diversity and the notices to the calling function.
+
+End the function definition.
+
+SCORING
+
+Define a function called metrics_score with parameters metric, candidate and references that performs the following operations:
+
+If candidate is empty or references holds no non-empty list, then return zero to the calling function.
+
+If metric is rouge_1 or rouge_l, then compute for each reference the overlap (shared single tokens for rouge_1, the longest common subsequence length for rouge_l), set the value to twice the overlap divided by the sum of both lengths, and return the largest value to the calling function.
+
+Otherwise, for each run length from one to four that fits in candidate, count the candidate runs and clip each count by the largest count in any reference.
+
+If no single token matches, then return zero to the calling function.
+
+For run lengths of two or more, add one to the matched and to the total count.
+
+Set brevity to one when candidate is longer than the closest reference length, else to the exponential of one minus the closest length divided by the candidate length.
+
+Return brevity multiplied by the geometric mean of the precisions to the calling function.
+
+End the function definition.
+
+THE PROBE AND THE GATE
+
+Define a function called coverage_report_build with parameters references, paraphrases and policy that performs the following operations:
+
+For each input in references, call the function reference_measures_measure and record its counts.
+
+If the distinct count is below minimum_references, then add a too_few_references finding.
+
+If the diversity is measured and lies below diversity_minimum, then add a diversity_below_range finding.
+
+If the diversity is measured and lies above diversity_maximum, then add a diversity_above_range finding.
+
+For each paraphrase of the input, if it repeats an earlier one or equals a reference as a token list, then add a notice and skip it.
+
+Otherwise, call the function metrics_score, round the value, count it as tested, and if it is below score_threshold, then add it to the failing list.
+
+End the loop.
+
+If a failing share limit is set and nothing was tested, then add a no_paraphrases_tested finding.
+
+Else if a limit is set and the failing share is above it, then add a failing_paraphrase_share_above_limit finding.
+
+Set result to passed when the findings list is empty, else to failed.
+
+Return the report to the calling function.
+
+End the function definition.
+
+THE COMMANDS
+
+Define a function called command_line_run_check with parameters command and storage that performs the following operations:
+
+Read the policy, and if a failing share limit is set and no paraphrases location is given, then return a configuration error to the calling function.
+
+Read the references and the paraphrases, and if a paraphrase id is unknown, then return a schema error to the calling function.
+
+If the scoring work estimate is above the limit, then return a schema error to the calling function.
+
+Call the function coverage_report_build and write the report in the chosen format.
+
+Return exit code one if the result is failed, else exit code zero.
+
+End the function definition.
+
+Define a function called command_line_run_count with parameters command and storage that performs the following operations:
+
+Read the references, call the function reference_measures_measure for each input, write the counts and return exit code zero.
+
+End the function definition.
+
+Define a function called command_line_run_report with parameters command and storage that performs the following operations:
+
+Read the saved report, and if it is not a check report, then return a schema error to the calling function.
+
+Write it in the chosen format and return exit code zero.
+
+End the function definition.

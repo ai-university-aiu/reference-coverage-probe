@@ -1,0 +1,73 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+reference_coverage_probe is one Rust crate holding a library and a thin command-line program.
+
+A crate is Rust's word for a package of code.
+
+MODULES
+
+• error_model - the closed list of error kinds and the only mapping to exit codes.
+
+• strict_json_checking - refusal of repeated keys.
+
+• input_documents - reading and checking references, paraphrases, and policy files.
+
+• tokenization - the two tokenizers.
+
+• metrics - rouge_1, rouge_l, and bleu behind one trait, so a test can put a fake in its place.
+
+• reference_measures - counts and diversity for one input.
+
+• coverage_report - the gate, the findings, and the report document.
+
+• text_report - the plain-text rendering.
+
+• command_line - the three commands.
+
+• location - parsing of local, gs://, s3://, and abfss:// addresses.
+
+• storage_adapter - the storage trait and the local folder adapter.
+
+• cloud_storage and one file per platform - optional adapters.
+
+FLOW
+
+The command line reads files through the storage trait, the input module turns bytes into checked values, the report module measures and judges them, and the command line writes the result through the same storage trait.
+
+The core holds no vendor code.
+
+BOUNDARIES AND FAKES
+
+The two boundaries are storage and the metric.
+
+London School test-driven development, which tests a unit against stand-ins that record how they were called, is used at these two boundaries.
+
+Chicago School test-driven development, which tests real objects together and checks the resulting state, is used for tokenizing, the metrics, the measures, the gate, and whole commands.
+
+PLATFORMS
+
+The default build reads and writes local files only.
+
+The cargo features google_cloud, amazon_web_services, and microsoft_azure add one adapter each through the open source object_store crate.
+
+A cargo feature is an optional part switched on when the program is built.
+
+Each platform uses its own standard credential search, and the program never prints a secret.
+
+DECISIONS
+
+• Built-in metrics instead of calling Python libraries, so that one small program gives the same answer everywhere.
+
+• No external scores in 0.1.0.
+
+• Inputs are checked by hand against the parsed document rather than by derived structure reading, so that a list can never stand in for an object.
+
+SECURITY
+
+All inputs are data and are never executed.
+
+Size limits bound memory and time.
+
+Error messages name the file and the rule and do not echo file contents beyond an id.

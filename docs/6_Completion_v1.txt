@@ -1,0 +1,11 @@
+Repository: reference-coverage-probe - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+There is no code, no test, no schema, and no measured result at the time of this version.
+
+No platform has been tested.
+
+The seven DSPARCD documents are written, and the next step is to write the tests first and then the code.
