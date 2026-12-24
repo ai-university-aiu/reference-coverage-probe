@@ -1,0 +1,14 @@
+reference_coverage_probe coverage_check
+totals: inputs 2, references 2, paraphrases_tested 4, paraphrases_failing 3, failing_share 0.75
+input: id bread, reference_count 1, distinct_reference_count 1, paraphrases_tested 2, paraphrases_failing 2
+input: id capital, reference_count 1, distinct_reference_count 1, paraphrases_tested 2, paraphrases_failing 1
+metric: name rouge_l, implementation_version 1, tokenizer words
+finding: code too_few_references, id bread, value 1, limit 3
+finding: code too_few_references, id capital, value 1, limit 3
+finding: code failing_paraphrase_share_above_limit, value 0.75, limit 0.25
+failing paraphrase: id bread, position 1, score 0.363636, text our bread is baked fresh every morning
+failing paraphrase: id bread, position 2, score 0.0, text loaves straight from the oven each day
+failing paraphrase: id capital, position 2, score 0.285714, text Paris
+notice: code diversity_not_measured, id bread, kind reference
+notice: code diversity_not_measured, id capital, kind reference
+result: failed

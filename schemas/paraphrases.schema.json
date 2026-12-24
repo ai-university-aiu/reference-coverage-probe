@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "paraphrases file, object form (the line form holds one item of inputs per line)",
+  "type": "object",
+  "required": ["inputs"],
+  "additionalProperties": false,
+  "properties": {
+    "inputs": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "required": ["id", "paraphrases"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "paraphrases": {"type": "array", "maxItems": 200, "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

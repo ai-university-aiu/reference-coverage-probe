@@ -1,0 +1,37 @@
+[package]
+name = "reference_coverage_probe"
+version = "0.1.0"
+edition = "2024"
+description = "Checks whether the reference answers of an evaluation set are wide enough: counts, lexical diversity, and known-good paraphrases that score below a threshold."
+license = "Apache-2.0"
+repository = "https://github.com/ai-university-aiu/reference-coverage-probe"
+
+[lib]
+name = "reference_coverage_probe"
+path = "src/lib.rs"
+
+[[bin]]
+name = "reference_coverage_probe"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+futures = { version = "0.3.34", default-features = false, features = ["std"], optional = true }
+object_store = { version = "0.13", default-features = false, optional = true }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["rt"], optional = true }
+
+[dev-dependencies]
+base64 = "0.22.1"
+hmac = "0.12.1"
+jsonschema = { version = "0.67.0", default-features = false }
+proptest = "1.12.0"
+sha2 = "0.10.9"
+tokio = { version = "1.55.0", features = ["rt", "net", "time"] }
+
+[features]
+cloud_storage = ["dep:object_store", "dep:tokio", "dep:futures"]
+google_cloud = ["cloud_storage", "object_store/gcp"]
+amazon_web_services = ["cloud_storage", "object_store/aws"]
+microsoft_azure = ["cloud_storage", "object_store/azure"]

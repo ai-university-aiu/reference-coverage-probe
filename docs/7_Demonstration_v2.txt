@@ -1,0 +1,39 @@
+Repository: reference-coverage-probe - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+The steps below were run with the release build on the files in conformance/inputs.
+
+Run them from that folder.
+
+THE STORY
+
+A team scores generated answers against one reference each, and good answers score poorly.
+
+STEPS
+
+• reference_coverage_probe count --references narrow_references.json --format text
+
+It reports 2 inputs, each with 1 reference, so diversity cannot be measured.
+
+• reference_coverage_probe check --references narrow_references.json --paraphrases good_paraphrases.json --policy strict_policy.json --format text
+
+It fails with exit code 1: both inputs have too few references, and 3 of 4 known-good paraphrases fail, a share of 0.75.
+
+• reference_coverage_probe check --references wide_references.json --paraphrases good_paraphrases.json --policy strict_policy.json --format text
+
+With 3 references per input the count rule passes and the failing share falls to 0.5, which is still above the limit of 0.25.
+
+The two failing texts are named for review, one of them the single word Paris.
+
+• reference_coverage_probe check --references wide_references.json --paraphrases good_paraphrases.json --policy bleu_policy.json
+
+With the metric bleu, a threshold of 0.3, and a limit of 0.5, the gate passes, which shows that the metric and the policy decide the result.
+
+• reference_coverage_probe report --input saved_report.json
+
+It prints a report that was saved with the out option.
+
+WHAT TO SAY HONESTLY
+
+The paraphrases are chosen by people, the metrics only compare words, and a passing gate does not prove that the evaluation is correct.

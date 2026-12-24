@@ -1,0 +1,1 @@
+{"metric": "rouge_l", "score_threshold": 0.5, "minimum_references": 3, "diversity_minimum": 0.2, "diversity_maximum": 0.95, "maximum_failing_paraphrase_share": 0.25}

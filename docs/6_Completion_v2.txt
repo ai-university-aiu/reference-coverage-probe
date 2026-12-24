@@ -1,0 +1,63 @@
+Repository: reference-coverage-probe - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+WHAT IS BUILT
+
+• The commands check, count, and report.
+
+• The metrics rouge_1, rouge_l, and bleu, and the tokenizers words and characters.
+
+• Reference counts, mean pairwise lexical diversity, the failing paraphrase share, findings, and notices.
+
+• Local files, and optional Google Cloud, Amazon, and Azure storage adapters.
+
+• Five published JSON schemas and 13 conformance cases.
+
+MEASURED RESULTS
+
+All results come from one Linux machine on 2026-12-24.
+
+• cargo test: 26 tests run and 26 pass.
+
+• cargo test --all-features with EMULATOR_TESTS set to 1: 32 tests run and 32 pass, of which 3 are emulator tests and 3 use a fake store.
+
+• cargo clippy --all-targets, with the default features, with each cloud feature alone, and with all features: no warnings.
+
+• Comment coverage: a small script that requires a comment with a Purpose clause above every code line of src and tests, other than lines holding only closing marks, reports no violations.
+
+• Worst case tried: rouge_l on 23 references and 23 paraphrases of 1,900 tokens each, close to the work limit, took 13.10 seconds and about 8 megabytes of memory in a release build.
+
+PLATFORM STATUS
+
+• Local files: tested.
+
+• Amazon Simple Storage Service: read and write tested against the emulator moto only.
+
+• Azure Blob Storage: read and write tested against the emulator Azurite through its blob endpoint only.
+
+• Google Cloud Storage: reading tested against the emulator fake-gcs-server only; writing to real Google Cloud Storage is untested, because that emulator refuses the upload the client sends.
+
+• No real cloud was ever contacted, so no cloud platform is claimed as supported.
+
+• macOS and Windows: untested.
+
+NOT BUILT
+
+• Scores supplied by an outside metric, embedding-based metrics, a web service, and libraries in other languages.
+
+• The share of conformance cases run through other languages, because there are no other language libraries.
+
+PRIOR ART BEFORE RELEASE
+
+The search recorded in the Definition was made on the same day as this release, with the verdict PARTIAL.
+
+LIMITS OF THE TOOL
+
+• The measures compare words only and say nothing about meaning.
+
+• The built-in scores may differ from the scores of other libraries.
+
+• A passing gate does not show that the evaluation is correct.

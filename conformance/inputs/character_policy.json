@@ -1,0 +1,1 @@
+{"metric": "rouge_1", "tokenizer": "characters", "score_threshold": 0.4, "minimum_references": 2, "diversity_maximum": 0.1}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "check report",
+  "type": "object",
+  "required": ["report_kind", "tool", "metric", "policy", "totals", "inputs", "failing_paraphrases", "findings", "notices", "result"],
+  "additionalProperties": false,
+  "properties": {
+    "report_kind": {"const": "coverage_check"},
+    "tool": {"type": "object", "required": ["name", "version"]},
+    "metric": {"type": "object", "required": ["name", "implementation_version", "tokenizer"]},
+    "policy": {"type": "object"},
+    "totals": {"type": "object", "required": ["inputs", "references", "paraphrases_tested", "paraphrases_failing", "failing_share"]},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["id", "reference_count", "distinct_reference_count", "mean_pairwise_diversity", "paraphrases_tested", "paraphrases_failing"]}},
+    "failing_paraphrases": {"type": "array", "items": {"type": "object", "required": ["id", "position", "score", "text"]}},
+    "findings": {"type": "array", "items": {"type": "object", "required": ["code"], "properties": {"code": {"enum": ["too_few_references", "diversity_below_range", "diversity_above_range", "failing_paraphrase_share_above_limit", "no_paraphrases_tested"]}}}},
+    "notices": {"type": "array", "items": {"type": "object", "required": ["code", "id", "kind"]}},
+    "result": {"enum": ["passed", "failed"]}
+  }
+}

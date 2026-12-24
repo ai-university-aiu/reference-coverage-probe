@@ -1,0 +1,4 @@
+reference_coverage_probe reference_count
+totals: inputs 2, references 6, inputs_with_fewer_than_two_distinct_references 0
+input: id bread, reference_count 3, distinct_reference_count 3, mean_pairwise_diversity 0.833333
+input: id capital, reference_count 3, distinct_reference_count 3, mean_pairwise_diversity 0.655556
